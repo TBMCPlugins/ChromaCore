@@ -49,9 +49,8 @@ class PlayerListener(val plugin: MainPlugin) : Listener {
     fun onSystemChat(event: TBMCSystemChatEvent) {
         if (event.isHandled) return
         if (event.exceptions.any { "Minecraft".equals(it, ignoreCase = true) }) return
-        Bukkit.getOnlinePlayers().stream().filter { event.shouldSendTo(it.asTBMC()) }
-            .forEach { it.sendMessage(event.channel.displayName.substring(0, 2) + event.message) }
-        // TODO: Replace the substring call with a proper color code getter.
+        Bukkit.getOnlinePlayers().filter { event.shouldSendTo(it.asTBMC()) }
+            .forEach { it.sendMessage(event.message.color(event.channel.color)) }
     }
 
     @EventHandler
