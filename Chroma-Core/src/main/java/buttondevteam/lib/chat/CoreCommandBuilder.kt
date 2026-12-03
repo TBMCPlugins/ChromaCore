@@ -62,7 +62,7 @@ class CoreCommandBuilder<S : Command2Sender, TC : ICommand2<S>, TSD : NoOpSubcom
             arguments: Map<String, CommandArgument>,
             argumentsInOrder: List<CommandArgument>,
             command: TC,
-            helpTextGetter: (Any) -> Array<String>,
+            helpTextGetter: (Any?) -> Array<String>,
             hasPermission: (S, SubcommandData<TC, S>) -> Boolean,
             annotations: Array<Annotation>,
             fullPath: String,
@@ -82,7 +82,7 @@ class CoreCommandBuilder<S : Command2Sender, TC : ICommand2<S>, TSD : NoOpSubcom
          */
         fun <S : Command2Sender, TC : ICommand2<S>> literalNoOp(
             name: String,
-            helpTextGetter: (Any) -> Array<String>,
+            helpTextGetter: (Any?) -> Array<String>,
         ): CoreCommandBuilder<S, TC, NoOpSubcommandData> {
             return CoreCommandBuilder(name, NoOpSubcommandData(helpTextGetter))
         }

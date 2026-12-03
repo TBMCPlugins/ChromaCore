@@ -37,7 +37,7 @@ class SubcommandData<TC : ICommand2<*>, TP : Command2Sender>(
      * Custom help text that depends on the context. Overwrites the static one.
      * The function receives the sender as the command itself receives it.
      */
-    helpTextGetter: (Any) -> Array<String>,
+    helpTextGetter: (Any?) -> Array<String>,
 
     /**
      * A function that determines whether the user has permission to run this subcommand.
@@ -77,7 +77,7 @@ class SubcommandData<TC : ICommand2<*>, TP : Command2Sender>(
      * @param args The rest of the method args
      */
     fun executeCommand(sender: Any, vararg args: Any?): Any? {
-        method.isAccessible = true
+        method.isAccessible = true // TODO: Method handles?
         return method.invoke(command, sender, *args)
     }
 }
