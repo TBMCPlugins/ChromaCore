@@ -1,0 +1,48 @@
+buttondevteam:
+  lib:
+    chat:
+      test:
+        Command2MCCommands:
+          TestCommand:
+            def:
+              method: def()
+              params: 'test'
+          NoArgTestCommand:
+            def:
+              method: def()
+              params: ''
+            failing:
+              method: failing()
+              params: ''
+          ErroringTestCommand:
+            def:
+              method: def()
+              params: ''
+          MultiArgTestCommand:
+            def:
+              method: def()
+              params: "test test2"
+            test2:
+              method: test2()
+              params: "btest ntest"
+          TestNoMainCommand1:
+            def:
+              method: def()
+              params: ''
+          TestNoMainCommand2:
+            def:
+              method: def()
+              params: ''
+          TestParamsCommand:
+            def:
+              method: def()
+              params: 'testInt testLong testDouble testDouble2'
+  core:
+    ComponentCommand:
+      def:
+        method: def()
+        params: ''
+    ChromaCommand:
+      def:
+        method: def()
+        params: ''
